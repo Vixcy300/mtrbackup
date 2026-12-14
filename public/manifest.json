@@ -1,0 +1,41 @@
+{
+  "short_name": "Chennai Metro Info",
+  "name": "Chennai Metro Traffic Monitor — Live Crowd, Stations & Parking",
+  "description": "Live commuter telemetry, passenger flow monitor, station directory, and parking availability for Chennai Metro Rail (CMRL).",
+  "icons": [
+    {
+      "src": "/favicon-48.png",
+      "type": "image/png",
+      "sizes": "48x48"
+    },
+    {
+      "src": "/favicon-96.png",
+      "type": "image/png",
+      "sizes": "96x96"
+    },
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "background_color": "#eef3fb",
+  "theme_color": "#1a56db",
+  "display": "standalone",
+  "orientation": "portrait"
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passenger Flow – Chennai Metro Rail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/passengerflow.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#1a56db"/>
+            <path d="M6 22L10 10L16 18L22 10L26 22" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Chennai Metro Rail</span>
+          <span class="brand-sub">Community Traffic Dashboard</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="phpdt.html" class="nav-link">PHPDT</a>
+        <a href="passengerflow.html" class="nav-link active">Passenger Flow</a>
+      </nav>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="phpdt.html" class="mobile-nav-link">Peak Hour Per Direction Traffic</a>
+      <a href="passengerflow.html" class="mobile-nav-link">Passenger Flow</a>
+    </div>
+  </header>
+
+  <!-- Page strip -->
+  <div class="page-strip">
+    <div class="container">
+      <span class="page-strip-title">Passenger Flow</span>
+      <span class="page-strip-date" id="pageDate">Loading...</span>
+    </div>
+  </div>
+
+  <main>
+    <div class="container pf-container">
+
+      <!-- Date row -->
+      <div class="date-row-pf">
+        <div class="date-row-left">
+          <label for="datePicker" class="date-label">Date</label>
+          <input type="date" id="datePicker" class="date-input" />
+        </div>
+        <button class="btn btn-primary btn-sm" id="todayBtn">Today</button>
+      </div>
+
+      <!-- Summary Stats -->
+      <section class="stats-section" id="statsSection">
+        <div class="stats-top" id="statsTop">
+          <div class="spinner-wrap"><div class="spinner"></div></div>
+        </div>
+      </section>
+
+      <!-- Ticket breakdown -->
+      <section class="tickets-section">
+        <h2 class="section-title">Ticket Type Breakdown</h2>
+        <div class="tickets-grid" id="ticketsGrid">
+          <!-- populated by JS -->
+        </div>
+      </section>
+
+      <!-- Hourly Flow Chart -->
+      <section class="chart-section">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Hourly Passenger Flow</div>
+            <div class="chart-meta">Total boardings per hour across all stations</div>
+          </div>
+          <!-- Legend -->
+          <div class="chart-legend" id="hourlyLegend"></div>
+          <div class="chart-body" style="overflow-x:auto;">
+            <div class="chart-wrap" style="min-height:300px;" id="hourlyWrap">
+              <div class="spinner-wrap"><div class="spinner"></div></div>
+            </div>
+            <p class="scroll-hint">Scroll horizontally to view all hours</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Station Wise Chart -->
+      <section class="chart-section">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="flex items-center justify-between gap-2" style="flex-wrap:wrap;gap:12px;">
+              <div>
+                <div class="chart-title">Station Wise Passenger Flow</div>
+                <div class="chart-meta">Daily total boardings by station</div>
+              </div>
+              <div class="line-tabs" id="lineTabs">
+                <button class="line-tab active" data-line="1">Line 01</button>
+                <button class="line-tab" data-line="2">Line 02</button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-body" style="overflow-x:auto;">
+            <div class="chart-wrap" style="min-height:300px;" id="stationWrap">
+              <div class="spinner-wrap"><div class="spinner"></div></div>
+            </div>
+            <p class="scroll-hint">Scroll horizontally to view all stations</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <span class="footer-copy">Independent community project. Not affiliated with, authorized, or endorsed by Chennai Metro Rail Limited (CMRL).</span>
+        <span class="footer-note">Data source: Public CMRL commuter data portal &bull; Cached for optimal performance</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/passengerflow.js"></script>
+</body>
+</html>

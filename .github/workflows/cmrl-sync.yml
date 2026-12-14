@@ -1,0 +1,29 @@
+name: CMRL Telemetry 15-Minute Sync
+
+on:
+  workflow_dispatch: # Allows manual trigger from GitHub Actions tab
+  # Note: 15-minute recurring automation is natively handled by Supabase pg_cron + pg_net.
+  # schedule:
+  #   - cron: '*/15 * * * *'
+
+jobs:
+  sync-telemetry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping CMRL 15-Minute Telemetry Sync Endpoint
+        run: |
+          if [ -z "${{ secrets.CRON_SECRET }}" ]; then
+            echo "::error::CRON_SECRET is not configured in GitHub Repository Secrets. Add CRON_SECRET under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          echo "Triggering 15-minute CMRL telemetry sync into Supabase..."
+          RESPONSE=$(curl -s -w "\nHTTP_STATUS:%{http_code}" --max-time 25 --retry 2 \
+            -X GET "https://your-site.example.com/api/cron/sync?slot=fifteen_min" \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}")
+          echo "$RESPONSE"
+          STATUS=$(echo "$RESPONSE" | grep "HTTP_STATUS" | cut -d':' -f2)
+          if [ "$STATUS" -ne 200 ]; then
+            echo "::error::Sync endpoint returned HTTP status $STATUS"
+            exit 1
+          fi
+          echo "Successfully synchronized CMRL telemetry into Supabase!"

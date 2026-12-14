@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHPDT – Chennai Metro Rail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/phpdt.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="brand">
+          <div class="brand-logo">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="#1a56db"/>
+              <path d="M6 22L10 10L16 18L22 10L26 22" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Chennai Metro Rail</span>
+            <span class="brand-sub">Community Traffic Dashboard</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="phpdt.html" class="nav-link active">PHPDT</a>
+        <a href="passengerflow.html" class="nav-link">Passenger Flow</a>
+      </nav>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="phpdt.html" class="mobile-nav-link">Peak Hour Per Direction Traffic</a>
+      <a href="passengerflow.html" class="mobile-nav-link">Passenger Flow</a>
+    </div>
+  </header>
+
+  <!-- Page strip -->
+  <div class="page-strip">
+    <div class="container">
+      <span class="page-strip-title">Peak Hour Per Direction Traffic (PHPDT)</span>
+      <span class="page-strip-date" id="pageDate">Loading...</span>
+    </div>
+  </div>
+
+  <main>
+    <div class="container" style="padding-top:28px; padding-bottom:48px;">
+
+      <!-- Date selector row -->
+      <div class="date-row">
+        <div class="date-row-left">
+          <label for="datePicker" class="date-label">Select Date</label>
+          <input type="date" id="datePicker" class="date-input" />
+        </div>
+        <button class="btn btn-primary btn-sm" id="todayBtn">Today</button>
+      </div>
+
+      <!-- Direction A -->
+      <section class="phpdt-section" id="sectionA">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="flex items-center justify-between gap-2" style="flex-wrap:wrap;gap:12px;">
+              <div>
+                <div class="chart-title">Direction A — Airport to Wimco Nagar</div>
+                <div class="chart-meta" id="peakA">System Suggested Peak Hour: loading...</div>
+              </div>
+              <div class="dir-badge dir-badge-a">Line 01</div>
+            </div>
+          </div>
+          <div class="chart-body">
+            <div class="chart-wrap" id="chartWrapA">
+              <div class="spinner-wrap"><div class="spinner"></div></div>
+            </div>
+            <p class="scroll-hint">Scroll horizontally to view all segments</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Direction B -->
+      <section class="phpdt-section" id="sectionB" style="margin-top:24px;">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="flex items-center justify-between gap-2" style="flex-wrap:wrap;gap:12px;">
+              <div>
+                <div class="chart-title">Direction B — Wimco Nagar to Airport</div>
+                <div class="chart-meta" id="peakB">System Suggested Peak Hour: loading...</div>
+              </div>
+              <div class="dir-badge dir-badge-b">Line 01</div>
+            </div>
+          </div>
+          <div class="chart-body">
+            <div class="chart-wrap" id="chartWrapB">
+              <div class="spinner-wrap"><div class="spinner"></div></div>
+            </div>
+            <p class="scroll-hint">Scroll horizontally to view all segments</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data table (mobile friendly) -->
+      <section style="margin-top:24px;">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">Segment Data Table</div>
+            <div class="chart-meta">Peak hour passenger counts per segment</div>
+          </div>
+          <div class="chart-body" style="padding:0;overflow-x:auto;">
+            <table class="data-table" id="dataTable">
+              <thead>
+                <tr>
+                  <th>Segment</th>
+                  <th>Direction A</th>
+                  <th>Direction B</th>
+                </tr>
+              </thead>
+              <tbody id="dataTableBody">
+                <tr><td colspan="3" class="table-loading">Loading data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <span class="footer-copy">Independent community project. Not affiliated with, authorized, or endorsed by Chennai Metro Rail Limited (CMRL).</span>
+        <span class="footer-note">Data source: Public CMRL commuter data portal &bull; Cached for optimal performance</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="assets/js/nav.js"></script>
+  <script src="assets/js/phpdt.js"></script>
+</body>
+</html>

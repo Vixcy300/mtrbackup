@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chennai Metro Rail - Live Traffic Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#1a56db"/>
+            <path d="M6 22L10 10L16 18L22 10L26 22" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Chennai Metro Rail</span>
+          <span class="brand-sub">Community Traffic Dashboard</span>
+        </div>
+      </a>
+      <nav class="main-nav">
+        <a href="phpdt.html" class="nav-link">PHPDT</a>
+        <a href="passengerflow.html" class="nav-link">Passenger Flow</a>
+      </nav>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="phpdt.html" class="mobile-nav-link">Peak Hour Per Direction Traffic</a>
+      <a href="passengerflow.html" class="mobile-nav-link">Passenger Flow</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-label">Real-Time Analytics</p>
+          <h1 class="hero-title">Chennai Metro Rail<br/>Traffic Intelligence</h1>
+          <p class="hero-desc">Access live ridership data, peak hour direction traffic, and passenger flow metrics across all Chennai Metro stations.</p>
+          <div class="hero-actions">
+            <a href="phpdt.html" class="btn btn-primary">View PHPDT Data</a>
+            <a href="passengerflow.html" class="btn btn-secondary">Passenger Flow</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section class="features">
+      <div class="container">
+        <div class="features-grid">
+          <a href="phpdt.html" class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Peak Hour Per Direction Traffic</h3>
+            <p class="feature-desc">Visualize segment-wise passenger loads between stations across both directions for Line 1.</p>
+            <span class="feature-link">View PHPDT &rarr;</span>
+          </a>
+          <a href="passengerflow.html" class="feature-card">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Passenger Flow</h3>
+            <p class="feature-desc">Monitor hourly ridership by ticket type, station-wise distribution, and total daily counts.</p>
+            <span class="feature-link">View Flow &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <span class="footer-copy">Independent community project. Not affiliated with, authorized, or endorsed by Chennai Metro Rail Limited (CMRL).</span>
+        <span class="footer-note">Data source: Public CMRL commuter data portal &bull; Cached for optimal performance</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/nav.js"></script>
+</body>
+</html>

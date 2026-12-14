@@ -1,0 +1,10 @@
+# robots.txt for Chennai Metro Info
+User-agent: *
+Allow: /
+Disallow: /admin
+
+# Host
+Host: https://your-site.example.com
+
+# Sitemaps
+Sitemap: https://your-site.example.com/sitemap.xml
